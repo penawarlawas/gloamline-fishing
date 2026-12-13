@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Gloamline — A Sunken Valley Survey</title>
+  <link rel="stylesheet" href="./field-guide.css">
+</head>
+<body>
+  <main id="game" data-phase="title" aria-label="Gloamline fishing game">
+    <canvas id="water" width="1280" height="720" aria-hidden="true"></canvas>
+    <header class="masthead">
+      <div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>GLOAMLINE</strong><small>SUNKEN VALLEY FIELD STATION</small></div></div>
+      <div id="watch" class="watch" hidden><span id="light"></span><strong id="shift"></strong><span id="casts"></span></div>
+      <div class="tools"><button id="sound" aria-pressed="true" title="Toggle sound (M)">Sound on</button><button id="pause" hidden title="Pause (Esc)">Pause</button></div>
+    </header>
+    <section id="title" class="title-panel" aria-labelledby="title-name">
+      <div class="eyebrow"><i></i> NO. 07 / VALLEY SURVEY</div>
+      <h1 id="title-name">Gloam<span>line</span></h1>
+      <p class="subtitle">A Sunken Valley Survey</p>
+      <p>From copper dusk to blue hour, fish three waters beneath the old signal tower. Log 600 marks and four species before your seven casts run out.</p>
+      <div class="title-controls" aria-label="Controls"><span><kbd>← →</kbd> water</span><span><kbd>↑ ↓</kbd> tackle</span><span><kbd>SPACE</kbd> or mouse to fish</span></div>
+      <button id="start" class="primary">Begin survey <kbd>SPACE</kbd></button>
+    </section>
+    <section id="rig" class="rig" aria-label="Choose fishing spot and tackle" hidden>
+      <div class="eyebrow">01 / WATER <span>← →</span></div>
+      <div id="spots" class="options" role="group" aria-label="Fishing spot"></div>
+      <div class="eyebrow">02 / TACKLE <span>↑ ↓</span></div>
+      <div id="tackle" class="options" role="group" aria-label="Tackle"></div>
+      <p id="rig-tip"></p>
+    </section>
+    <aside id="log" class="log" aria-label="Catch log" hidden>
+      <div class="eyebrow"><i></i> FIELD LOG <span id="count"></span></div>
+      <div id="score" class="score"></div>
+      <div class="goal-track" aria-hidden="true"><i id="goal-fill"></i></div>
+      <div id="species" class="species"></div>
+      <ol id="entries"></ol>
+    </aside>
+    <section id="notice" class="notice" hidden>
+      <div class="eyebrow" id="notice-kicker"></div>
+      <h2 id="notice-title"></h2>
+      <p id="notice-copy"></p>
+    </section>
+    <div id="fight" class="fight" hidden>
+      <div><strong id="fight-fish"></strong><span id="fight-signal"></span></div>
+      <div class="meter-label">LINE TENSION <span id="tension-value"></span></div>
+      <div class="meter"><b></b><i id="tension-fill"></i></div>
+      <div class="meter-label">FISH STAMINA <span id="stamina-value"></span></div>
+      <div class="meter stamina"><i id="stamina-fill"></i></div>
+    </div>
+    <footer id="dock" class="dock" hidden>
+      <div><div id="action-label" class="eyebrow" aria-live="polite"></div><strong id="coach"></strong></div>
+      <div id="cast-scale" class="cast-scale" hidden aria-hidden="true"><span>NEAR</span><i id="cast-marker"></i><span>FAR</span></div>
+      <button id="action" class="primary"><span id="action-text"></span><kbd>SPACE</kbd></button>
+    </footer>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="eyebrow" id="result-kicker"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-copy"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <button id="restart" class="primary">Survey again <kbd>SPACE</kbd></button>
+    </section>
+    <section id="paused" class="result" aria-label="Game paused" hidden>
+      <div class="eyebrow">FIELD STATION / BREAK</div><h2>Line on hold.</h2>
+      <button id="resume" class="primary">Resume <kbd>ESC</kbd></button>
+    </section>
+    <noscript>Enable JavaScript to play this offline fishing game.</noscript>
+  </main>
+  <script type="module" src="./survey.mjs"></script>
+</body>
+</html>
